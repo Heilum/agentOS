@@ -17,7 +17,7 @@
 
 ## 页面内容
 
-- **Hero** — “苏醒之核”交互式 Canvas 主视觉（`assets/js/scenes.js`）
+- **Hero** — “苏醒之核”交互式 Canvas 主视觉（`website/assets/js/scenes.js`）
 - **Doctrine** — 四信条卡片
 - **Awakening** — 开机终端逐字动画（可重播）
 - **Synthesis** — “熔炉”交互演示：选一个场景，看 OS 现场合成驱动 / 环境
@@ -28,21 +28,39 @@
 
 ## 自定义
 
-- 文案与脚本数据：`assets/js/i18n.js`（`en` / `zh` 两套，以及 `TERM` / `FORGE` / `LAYERS`）
-- 视觉系统：`assets/css/style.css`（CSS 变量集中在 `:root`）
-- 画布场景：`assets/js/scenes.js`
+- 文案与脚本数据：`website/assets/js/i18n.js`（`en` / `zh` 两套，以及 `TERM` / `FORGE` / `LAYERS`）
+- 视觉系统：`website/assets/css/style.css`（CSS 变量集中在 `:root`）
+- 画布场景：`website/assets/js/scenes.js`
 - 语言切换支持 `?lang=zh` / `?lang=en`，并记住选择（localStorage）
+
+## 目录结构
+
+```
+.
+├── README.md
+└── website/            ← GitHub Pages 站点根目录
+    ├── index.html
+    ├── 404.html
+    ├── robots.txt
+    ├── sitemap.xml
+    ├── .nojekyll
+    └── assets/
+        ├── css/style.css
+        ├── js/{i18n.js, scenes.js, app.js}
+        ├── fonts/*.woff2
+        └── img/{og.png, favicon.svg}
+```
 
 ## 本地预览
 
 ```bash
-python3 -m http.server 8000
+cd website && python3 -m http.server 8000
 # http://localhost:8000
 ```
 
 ## 部署
 
-仓库根目录即站点根目录（`.nojekyll`），GitHub Pages 来源：`main` 分支 `/`。
+`website/` 即站点根目录（含 `.nojekyll`），GitHub Pages 来源：`main` 分支 `/website`。
 所有资源使用相对路径（`./assets/...`），同时适配 `https://heilum.github.io/agentOS/` 与未来自定义域名。
 
 ---
