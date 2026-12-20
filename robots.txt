@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heilum.github.io/agentOS/sitemap.xml
