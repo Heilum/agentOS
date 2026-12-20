@@ -828,35 +828,6 @@ html[lang^="zh"] .call-top { letter-spacing: 0.08em; font-size: 11px; }
   border: 1px solid rgba(127, 236, 255, 0.28); background: rgba(127, 236, 255, 0.08); color: #c3f1ff; font-size: 9.5px;
 }
 
-.call-pip {
-  position: absolute; z-index: 3; top: 64px; right: clamp(14px, 2vw, 22px);
-  width: clamp(78px, 9.5vw, 126px); aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background:
-    radial-gradient(120% 100% at 30% 18%, rgba(255, 162, 122, 0.34), transparent 58%),
-    radial-gradient(120% 120% at 82% 92%, rgba(127, 236, 255, 0.16), transparent 62%),
-    #0b101d;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
-}
-.call-pip::before {
-  content: ""; position: absolute; left: 50%; top: 54%; width: 44%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 42%, rgba(255, 226, 208, 0.55), rgba(255, 165, 125, 0.2) 58%, transparent 72%);
-  filter: blur(1.5px);
-}
-.call-pip::after {
-  content: ""; position: absolute; left: 50%; bottom: -26%; width: 86%; aspect-ratio: 1.5; transform: translateX(-50%);
-  border-radius: 50% 50% 0 0;
-  background: radial-gradient(60% 70% at 50% 20%, rgba(255, 190, 150, 0.32), transparent 70%);
-  filter: blur(2px);
-}
-.pip-label { position: absolute; z-index: 2; left: 8px; bottom: 7px; font: 500 8.5px/1 var(--font-mono); letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.72); }
-.pip-scan {
-  position: absolute; z-index: 1; left: 0; right: 0; top: -45%; height: 42%;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.09), transparent);
-  animation: pipScan 4.6s linear infinite;
-}
-
 .call-feed {
   position: absolute; z-index: 3;
   left: clamp(14px, 2.6vw, 28px); right: clamp(14px, 2.6vw, 28px); bottom: 92px;
@@ -1210,7 +1181,6 @@ html[lang^="zh"] .foot-motto { font-style: normal; font-size: 0.95rem; letter-sp
 @keyframes blink { 0%, 62% { opacity: 1; } 63%, 100% { opacity: 0; } }
 @keyframes blinkSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @keyframes ping { 0% { transform: scale(0.7); opacity: 0.8; } 80%, 100% { transform: scale(2.1); opacity: 0; } }
-@keyframes pipScan { from { top: -46%; } to { top: 108%; } }
 @keyframes msgIn { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes artIn { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes lineIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
@@ -1293,7 +1263,6 @@ html[lang^="zh"] .foot-motto { font-style: normal; font-size: 0.95rem; letter-sp
   .call-bar { height: 78px; gap: 10px; }
   .cbtn { width: 42px; height: 42px; }
   .cbtn-mic { width: 54px; height: 54px; }
-  .call-pip { top: 58px; }
   .cc-hint { bottom: 86px; }
   .term-body { padding: 18px 16px 20px; min-height: 296px; font-size: 11.7px; line-height: 1.95; }
   html[lang^="zh"] .term-body { font-size: 11.8px; }
@@ -1329,7 +1298,6 @@ html[lang^="zh"] .foot-motto { font-style: normal; font-size: 0.95rem; letter-sp
   .call-badge { display: none; }
   .call-top { font-size: 9.5px; }
   .call-timer { position: static; transform: none; margin-left: auto; }
-  .call-pip { width: 70px; top: 52px; }
   .msg { max-width: 88%; }
   .call-feed { left: 12px; right: 12px; gap: 7px; bottom: 80px; }
   .call-bar { gap: 8px; }
