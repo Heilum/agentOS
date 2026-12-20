@@ -38,7 +38,8 @@
 ```
 .
 ├── README.md
-└── website/            ← GitHub Pages 站点根目录
+├── .github/workflows/deploy-pages.yml   ← Actions 部署工作流
+└── website/            ← GitHub Pages 站点根目录（发布内容）
     ├── index.html
     ├── 404.html
     ├── robots.txt
@@ -60,7 +61,8 @@ cd website && python3 -m http.server 8000
 
 ## 部署
 
-`website/` 即站点根目录（含 `.nojekyll`），GitHub Pages 来源：`main` 分支 `/website`。
+GitHub Pages 通过 GitHub Actions 发布（Pages 的 build type 为 `workflow`）：推送 `main` 且改动涉及 `website/**` 时，`.github/workflows/deploy-pages.yml` 会把 `website/` 整个目录作为站点产物上传并部署（也可在 Actions 页面手动 `workflow_dispatch`）。
+仓库根目录不再直接发布；若改回「分支发布」，需把目录改名为 `/` 或 `docs/`（分支来源仅支持这两种路径）。
 所有资源使用相对路径（`./assets/...`），同时适配 `https://heilum.github.io/agentOS/` 与未来自定义域名。
 
 ---
