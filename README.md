@@ -2,9 +2,9 @@
 
 > 开机之后，最先苏醒的是心智。 / The first thing that boots is a mind.
 
-宣传站点（中 / 英双语，纯静态，无构建步骤），源码位于 `website/`。
+宣传站点（中 / 英双语，纯静态，无构建步骤），源码位于 `website/`，托管于 GitHub Pages：
 
-> **当前状态：仓库为私有，GitHub Pages 已停用**，线上地址 `https://heilum.github.io/agentOS/` 不再对外可见（返回 404）。
+**https://heilum.github.io/agentOS/**
 
 ## 四大信条 / Four convictions
 
@@ -61,12 +61,8 @@ cd website && python3 -m http.server 8000
 
 ## 部署
 
-仓库为 **私有（private）**，Pages 已关闭，站点不再公开发布。`.github/workflows/deploy-pages.yml` 保留为**仅 `workflow_dispatch` 手动触发**：
-
-1. 在仓库 Settings → Pages 重新启用 Pages（私有仓库使用 Pages 需要账号套餐支持），发布方式选 GitHub Actions；
-2. 在 Actions 页面手动运行 “Deploy website to GitHub Pages”，该工作流会把 `website/` 整个目录作为站点产物上传并部署。
-
-分支发布仅支持 `/` 或 `/docs`，因此使用的是 Actions 上传 `website/` 的方式；所有资源均为相对路径（`./assets/...`），适配 `https://heilum.github.io/agentOS/` 与未来自定义域名。
+仓库为公开仓库，GitHub Pages 通过 GitHub Actions 发布（Pages 的 build type 为 `workflow`）：推送 `main` 且改动涉及 `website/**`（或本工作流文件）时，`.github/workflows/deploy-pages.yml` 会把 `website/` 整个目录作为站点产物上传并部署，也可在 Actions 页面手动 `workflow_dispatch`。
+分支发布仅支持 `/` 或 `/docs`，因此使用 Actions 上传 `website/` 的方式；所有资源均为相对路径（`./assets/...`），适配 `https://heilum.github.io/agentOS/` 与未来自定义域名。
 
 ---
 
